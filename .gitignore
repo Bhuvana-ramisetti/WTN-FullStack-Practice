@@ -1,0 +1,24 @@
+# Maven / Java
+target/
+data/
+*.jar
+*.war
+*.class
+.mvn/timing.properties
+.mvn/wrapper/maven-wrapper.jar
+
+# Node / React
+node_modules/
+frontend/dist/
+.env
+.env.local
+
+# IDE & OS
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db
+*.log
+
+*.bak

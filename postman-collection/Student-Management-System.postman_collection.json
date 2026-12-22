@@ -1,0 +1,260 @@
+{
+  "info": {
+    "name": "Student Management System - Wipro TalentNext",
+    "description": "Complete REST API collection for API Gateway (8080), Student Service (8081), Course Service (8082), and Marks Service (8083).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "gatewayUrl", "value": "http://localhost:8080" },
+    { "key": "token", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "1. Authentication",
+      "item": [
+        {
+          "name": "Login (Admin)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const json = pm.response.json();",
+                  "if (json.token) { pm.collectionVariables.set('token', json.token); }"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"usernameOrEmail\": \"admin\",\n  \"password\": \"Password@123\"\n}"
+            },
+            "url": "{{gatewayUrl}}/api/auth/login"
+          }
+        },
+        {
+          "name": "Register User",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"newfaculty\",\n  \"email\": \"newfaculty@talentnext.edu\",\n  \"password\": \"Password@123\",\n  \"fullName\": \"Prof. Meenakshi\",\n  \"role\": \"FACULTY\",\n  \"department\": \"Computer Science\"\n}"
+            },
+            "url": "{{gatewayUrl}}/api/auth/register"
+          }
+        },
+        {
+          "name": "Get Profile",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{gatewayUrl}}/api/auth/profile"
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Student Management",
+      "item": [
+        {
+          "name": "Add Student",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Anjali Deshpande\",\n  \"department\": \"Computer Science\",\n  \"email\": \"anjali.d@student.edu\",\n  \"marks\": 91.5,\n  \"phone\": \"+91-9811223344\"\n}"
+            },
+            "url": "{{gatewayUrl}}/api/students"
+          }
+        },
+        {
+          "name": "Get All Students (Paginated & Sorted)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{gatewayUrl}}/api/students?page=0&size=10&sortBy=id&sortDir=desc"
+          }
+        },
+        {
+          "name": "Search Students",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{gatewayUrl}}/api/students?search=Aarav"
+          }
+        },
+        {
+          "name": "Get Student by ID",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{gatewayUrl}}/api/students/1"
+          }
+        },
+        {
+          "name": "Get Student Full Aggregated Details",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{gatewayUrl}}/api/students/1/details"
+          }
+        },
+        {
+          "name": "Update Student",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Aarav Patel\",\n  \"department\": \"Computer Science\",\n  \"email\": \"aarav.patel@student.edu\",\n  \"marks\": 90.0,\n  \"phone\": \"+91-9876543210\"\n}"
+            },
+            "url": "{{gatewayUrl}}/api/students/1"
+          }
+        },
+        {
+          "name": "Delete Student",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{gatewayUrl}}/api/students/8"
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Department Management",
+      "item": [
+        {
+          "name": "Get All Departments",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{gatewayUrl}}/api/departments"
+          }
+        },
+        {
+          "name": "Add Department",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"code\": \"AIDS\",\n  \"name\": \"AI & Data Science\",\n  \"headOfDepartment\": \"Dr. Shalini Verma\",\n  \"description\": \"Machine Learning, Deep Learning, and Big Data Systems.\"\n}"
+            },
+            "url": "{{gatewayUrl}}/api/departments"
+          }
+        },
+        {
+          "name": "Get Students by Department ID",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{gatewayUrl}}/api/departments/1/students"
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Course Management",
+      "item": [
+        {
+          "name": "Get All Courses",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{gatewayUrl}}/api/courses?page=0&size=10"
+          }
+        },
+        {
+          "name": "Add Course",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"courseCode\": \"CS410\",\n  \"courseName\": \"Apache Kafka & Event-Driven Architecture\",\n  \"department\": \"Computer Science\",\n  \"credits\": 4,\n  \"instructor\": \"Prof. Ananya Sharma\",\n  \"description\": \"Producers, consumers, partitions, and stream processing.\"\n}"
+            },
+            "url": "{{gatewayUrl}}/api/courses"
+          }
+        },
+        {
+          "name": "Assign Course to Student",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"studentId\": 1,\n  \"courseId\": 3\n}"
+            },
+            "url": "{{gatewayUrl}}/api/courses/assign"
+          }
+        },
+        {
+          "name": "View Consumed Kafka Events (Course Service)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{gatewayUrl}}/api/courses/events"
+          }
+        }
+      ]
+    },
+    {
+      "name": "5. Marks Management",
+      "item": [
+        {
+          "name": "Add Marks",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"studentId\": 1,\n  \"courseId\": 3,\n  \"courseName\": \"Cloud & Distributed Systems\",\n  \"examType\": \"FINAL\",\n  \"marksObtained\": 86.0,\n  \"maxMarks\": 100.0,\n  \"remarks\": \"Great work\"\n}"
+            },
+            "url": "{{gatewayUrl}}/api/marks"
+          }
+        },
+        {
+          "name": "Get Student Marks Summary (Total, Avg, Pass/Fail)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{gatewayUrl}}/api/marks/student/1/summary"
+          }
+        },
+        {
+          "name": "Get Dashboard Stats",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{gatewayUrl}}/api/dashboard/stats"
+          }
+        }
+      ]
+    }
+  ]
+}
