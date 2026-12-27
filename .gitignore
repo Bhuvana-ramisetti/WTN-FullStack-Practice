@@ -22,3 +22,6 @@ Thumbs.db
 *.log
 
 *.bak
+# Wipro Employee Payroll
+WIPRO_EMPLOYEE.PAYROLL/frontend/dist/
+WIPRO_EMPLOYEE.PAYROLL/backend/data/
