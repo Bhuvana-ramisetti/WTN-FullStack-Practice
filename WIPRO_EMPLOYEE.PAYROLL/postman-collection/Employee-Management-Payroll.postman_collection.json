@@ -1,0 +1,177 @@
+{
+  "info": {
+    "name": "Employee Management & Payroll System",
+    "description": "Complete REST API collection routed via Spring Cloud API Gateway (http://localhost:8080).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080" },
+    { "key": "token", "value": "" }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }]
+  },
+  "item": [
+    {
+      "name": "1. Auth Service",
+      "item": [
+        {
+          "name": "Login (Admin)",
+          "event": [{ "listen": "test", "script": { "exec": ["const d = pm.response.json(); if (d.token) pm.collectionVariables.set('token', d.token);"] } }],
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"email\": \"admin@company.com\",\n  \"password\": \"Admin@123\"\n}" },
+            "url": "{{baseUrl}}/api/auth/login"
+          }
+        },
+        {
+          "name": "Login (Manager - Engineering)",
+          "event": [{ "listen": "test", "script": { "exec": ["const d = pm.response.json(); if (d.token) pm.collectionVariables.set('token', d.token);"] } }],
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"email\": \"manager.eng@company.com\",\n  \"password\": \"Manager@123\"\n}" },
+            "url": "{{baseUrl}}/api/auth/login"
+          }
+        },
+        {
+          "name": "Login (Employee - John Doe)",
+          "event": [{ "listen": "test", "script": { "exec": ["const d = pm.response.json(); if (d.token) pm.collectionVariables.set('token', d.token);"] } }],
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"email\": \"john.doe@company.com\",\n  \"password\": \"Employee@123\"\n}" },
+            "url": "{{baseUrl}}/api/auth/login"
+          }
+        },
+        {
+          "name": "Register Employee",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"fullName\": \"Jordan Miller\",\n  \"email\": \"jordan.miller@company.com\",\n  \"password\": \"Pass@1234\",\n  \"phone\": \"+1-555-0199\",\n  \"designation\": \"Software Engineer\"\n}" },
+            "url": "{{baseUrl}}/api/auth/register"
+          }
+        },
+        { "name": "Get Current User", "request": { "method": "GET", "url": "{{baseUrl}}/api/auth/me" } },
+        {
+          "name": "Forgot Password",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"email\": \"john.doe@company.com\"\n}" },
+            "url": "{{baseUrl}}/api/auth/forgot-password"
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Department Service",
+      "item": [
+        { "name": "List Departments", "request": { "method": "GET", "url": "{{baseUrl}}/api/departments" } },
+        {
+          "name": "Create Department",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"code\": \"OPS\",\n  \"name\": \"Operations\",\n  \"description\": \"IT and workplace operations\",\n  \"location\": \"Building C\",\n  \"budget\": 450000\n}" },
+            "url": "{{baseUrl}}/api/departments"
+          }
+        },
+        { "name": "Get Department Employees", "request": { "method": "GET", "url": "{{baseUrl}}/api/departments/1/employees" } }
+      ]
+    },
+    {
+      "name": "3. Employee & Performance Service",
+      "item": [
+        { "name": "List / Search Employees", "request": { "method": "GET", "url": "{{baseUrl}}/api/employees?q=John" } },
+        { "name": "Get Employee Profile", "request": { "method": "GET", "url": "{{baseUrl}}/api/employees/4" } },
+        { "name": "Dashboard Stats", "request": { "method": "GET", "url": "{{baseUrl}}/api/employees/stats/dashboard" } },
+        { "name": "Performance Summary Report", "request": { "method": "GET", "url": "{{baseUrl}}/api/performance/reports/summary?year=2026" } }
+      ]
+    },
+    {
+      "name": "4. Attendance Service",
+      "item": [
+        { "name": "Check In", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{}" }, "url": "{{baseUrl}}/api/attendance/check-in" } },
+        { "name": "Check Out", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{}" }, "url": "{{baseUrl}}/api/attendance/check-out" } },
+        { "name": "My Attendance", "request": { "method": "GET", "url": "{{baseUrl}}/api/attendance/my?month=12&year=2026" } },
+        { "name": "Employee Monthly Summary", "request": { "method": "GET", "url": "{{baseUrl}}/api/attendance/employee/4/summary?month=11&year=2026" } }
+      ]
+    },
+    {
+      "name": "5. Leave Service",
+      "item": [
+        {
+          "name": "Apply for Leave",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"leaveType\": \"PAID\",\n  \"startDate\": \"2026-12-28\",\n  \"endDate\": \"2026-12-29\",\n  \"reason\": \"Family holiday\"\n}" },
+            "url": "{{baseUrl}}/api/leaves"
+          }
+        },
+        { "name": "My Leave Balances", "request": { "method": "GET", "url": "{{baseUrl}}/api/leaves/balances/my" } },
+        { "name": "Pending Leave Queue", "request": { "method": "GET", "url": "{{baseUrl}}/api/leaves?status=PENDING" } },
+        {
+          "name": "Approve Leave Request",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"comment\": \"Approved. Enjoy your leave!\"\n}" },
+            "url": "{{baseUrl}}/api/leaves/3/approve"
+          }
+        }
+      ]
+    },
+    {
+      "name": "6. Payroll & Payslip Service",
+      "item": [
+        { "name": "List Salary Structures", "request": { "method": "GET", "url": "{{baseUrl}}/api/salaries" } },
+        {
+          "name": "Process Single Payroll",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"employeeId\": 4,\n  \"month\": 12,\n  \"year\": 2026,\n  \"extraBonus\": 250,\n  \"useAttendanceDeduction\": true\n}" },
+            "url": "{{baseUrl}}/api/payroll/process"
+          }
+        },
+        {
+          "name": "Process All Payroll",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"month\": 12,\n  \"year\": 2026,\n  \"useAttendanceDeduction\": true\n}" },
+            "url": "{{baseUrl}}/api/payroll/process-all"
+          }
+        },
+        { "name": "My Payslips", "request": { "method": "GET", "url": "{{baseUrl}}/api/payroll/payslips/my" } },
+        { "name": "Download Payslip PDF", "request": { "method": "GET", "url": "{{baseUrl}}/api/payroll/payslips/1/pdf" } }
+      ]
+    },
+    {
+      "name": "7. Notification Service",
+      "item": [
+        { "name": "My Notifications", "request": { "method": "GET", "url": "{{baseUrl}}/api/notifications/my" } },
+        { "name": "Unread Count", "request": { "method": "GET", "url": "{{baseUrl}}/api/notifications/unread-count" } },
+        {
+          "name": "Admin Broadcast",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"title\": \"Holiday Schedule\",\n  \"message\": \"Office will be closed on January 1st.\"\n}" },
+            "url": "{{baseUrl}}/api/notifications/broadcast"
+          }
+        }
+      ]
+    }
+  ]
+}
